@@ -1,0 +1,26 @@
+Observação: O modelo foi testado com o conjunto de teste, o que é errado. Deveria ter sido utilizado o conjunto validação.
+
+Descrição do modelo utilizado:
+	nro_epocas = 20
+	model = keras.Sequential(name='quantum')
+	model.add(layers.Dense(10, activation='relu', input_shape=(nro_colunas,)))
+	model.add(layers.Dense(10, activation='relu'))
+	model.add(layers.Dense(1))
+	model.summary()
+	model.compile(keras.optimizers.Adam(0.001), loss=keras.losses.MeanSquaredError(), metrics=[keras.metrics.MeanAbsoluteError()])
+	history = model.fit(x_train, y_train, batch_size=64, epochs=nro_epocas, validation_data=(x_val, y_val))
+
+
+Desempenho da rede sem PCA e sem características com alta correlação:
+	R^2 = 0.9894389931906935
+
+Desempenho da rede sem PCA e incluindo características com alta correlação:
+	R^2 = 0.9909335985385948
+
+===== A partir desse ponto, a validação do modelo foi realizada com conjunto validação. =======
+
+Utilizando o PCA (dist_au - width_2_au e alpha_symm - slope)
+	R^2 = 
+
+Aparentemente, com PCA o erro eh reduzido e a variação eh reduzida.
+

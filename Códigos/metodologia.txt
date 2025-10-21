@@ -1,0 +1,34 @@
+Parte 1 - Análise de correlação{
+Código:
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sb
+df = pd.read_csv("quantum.csv")
+sb.heatmap(df.corr(), annot=True)
+plt.show()
+
+    Podemos verificar que há uma alta correlação entre as entradas:
+    1. dist_au - width_2_au = 0.84
+    2. alpha_symm - slope = 0.85
+
+    Outras correlações apresentam níveis abaixo de 0.51.
+
+}
+
+Parte 2 - Exclusão de características irrelevantes{
+    Características irrelevantes:
+    1. Index
+    2. Características com alta correlação{
+        Ver na "Parte 1 - Análise de correlação".
+        IMPORTANTE: Verificar se a exclusão de alguma característica faz mais sentido que a de outra.
+    }
+    3. Observar que hão 2 saídas: reaction rate (escala normal e escala log)
+            --> Exlcuir alguma das duas: kQ_rate ou log_kQ_rate
+
+
+}
+
+Algoritmo da rede  neural{
+    
+}
